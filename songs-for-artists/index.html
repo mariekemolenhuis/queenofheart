@@ -89,6 +89,48 @@ textarea{display:block;width:100%;padding:14px 16px;resize:vertical;min-height:1
 }
 @media(max-width:360px){.hero .label{font-size:.72rem;letter-spacing:.08em}.brand{font-size:1.15rem}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#demos{padding-block:58px 0}
+#demos h2{margin-bottom:34px}
+.song{display:grid;grid-template-columns:80px minmax(210px,1.3fr) minmax(190px,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:6px 22px;padding:24px 0;border-top:1px solid var(--edge);scroll-margin-top:14px}
+.song:last-child{border-bottom:1px solid var(--edge)}
+.art{border-radius:8px;grid-row:1/3;width:100%;padding:7px;box-shadow:inset 0 0 0 1px #ffdead21}
+.meta{grid-column:2;grid-row:1}
+.meta h3{margin:0 0 3px;font:400 1.53rem/1.26 var(--display)}
+.meta>span,.time{font-size:.865rem;color:var(--gold)}
+.story{grid-row:2;grid-column:2;font-size:.95rem;line-height:1.45}
+.listen,.song audio{width:100%;grid-row:1/3;grid-column:3}
+.listen{display:flex;align-items:center;gap:13px}
+.play{display:grid;place-items:center;min-width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold)}
+.play:hover,.playing .play{color:var(--ink);background:var(--gold)}
+.playing h3{color:var(--gold)}
+.pause,.playing .triangle{display:none}.playing .pause{display:block}
+.wave{flex:1;position:relative;height:48px;display:grid;align-items:center}
+.wave svg{width:100%;height:34px;position:absolute;pointer-events:none}
+.fill{clip-path:inset(0 100% 0 0)}
+.wave input{margin:0;inset:0;width:100%;height:100%;cursor:pointer}
+.wave:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.time{color:var(--sub);font-variant-numeric:tabular-nums;min-width:33px}
+.ask{grid-column:4;grid-row:1/3;font-weight:600;color:var(--gold);font-size:.91rem;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#e8c58e77;display:flex;align-items:center;min-height:44px}
+.ask:hover{text-decoration-color:var(--gold)}
+.notice{grid-column:1/-1;color:var(--gold)}
+.selection{position:relative;margin:10px 0 22px}
+.selection:after{content:'';position:absolute;right:19px;top:17px;width:9px;height:9px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+select{appearance:none;display:block;width:100%;padding:11px 40px 11px 15px;border:1px solid #806b63;background:#231e25;color:var(--paper);font:inherit;border-radius:5px;cursor:pointer}
+#builder>label{font-weight:600;font-size:.94rem}
+@media(max-width:980px){
+ .song{grid-template-columns:72px 1.25fr 1fr;gap:6px 16px}
+ .listen,.song audio{grid-column:3;grid-row:1}
+ .ask{grid-column:3;grid-row:2;justify-self:start}
+}
+@media(max-width:740px){
+ #demos{padding-top:38px}#demos h2{margin-bottom:22px}
+ .song{grid-template-columns:60px 1fr;gap:10px 14px;padding-block:20px 10px}
+ .meta h3{font-size:1.24rem}.art{grid-row:1;grid-column:1;padding:5px}
+ .story{grid-column:1/-1;grid-row:2}
+ .listen,.song audio{grid-column:1/-1;grid-row:3}
+ .ask{grid-row:4;grid-column:1/-1;margin-top:-8px}
+}
+
 </style>
 </head>
 <body>
@@ -103,8 +145,92 @@ textarea{display:block;width:100%;padding:14px 16px;resize:vertical;min-height:1
 <div class="label">Marieke Molenhuis &nbsp;/&nbsp; Songwriter</div>
 <h1 lang="en">Songs for <em>Artists</em></h1>
 <p data-en="I write pop and R&amp;B in Dutch and English about falling in love, letting go and finding your way back to yourself. Looking for a song to record?">Ik schrijf Nederlandse en Engelse pop en R&amp;B over verliefd worden, loslaten en weer voor jezelf kiezen. Zoek je een nummer om zelf op te nemen?</p>
-<a class="btn" href="#request"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span data-en="Request a demo">Demo aanvragen</span></a>
+<a class="btn" href="#demos"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2L17 10 4 18Z"/></svg><span data-en="Listen to previews">Beluister de demo’s</span></a>
 </div></section>
+<section class="wrap" id="demos" aria-labelledby="demos-title">
+<div class="label" data-en="Dutch pop, R&amp;B and rap">Nederlandstalige pop, R&amp;B en rap</div>
+<h2 id="demos-title"><span data-en="Listen to the">Luister naar de</span> <em data-en="songs">demo’s</em></h2>
+<article class="song" id="nog-een-rondje" data-title="Nog een rondje">
+ <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#775069,#22223b 95%)"><path d="M40 11a11 11 0 1 0 12 13A12 12 0 0 1 40 11ZM10 34h44M18 54c0-11 25-9 16-20M46 54c-1-12-8-12-10-20M15 16h6m-3-3v6" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="meta"><h3>Nog een rondje</h3><span>Pop / R&amp;B · <span data-en="Dutch">NL</span></span></div>
+ <p class="story" data-en="You’re home, but you buckle up again. Just a little longer together.">Je staat al voor de deur en klikt je gordel weer vast. Nog even samen.</p>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/nog-een-rondje.mp3" aria-label="Nog een rondje"></audio>
+ <div class="listen" hidden>
+  <button class="play" type="button" aria-label="Speel Nog een rondje"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <div class="wave">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-nog-een-rondje" stroke-width="2.35" stroke-linecap="round" d="M2 17.5v5M6 14v12M10 5.5v29M14 9.5v21M18 10.5v19M22 7.5v25M26 5.5v29M30 10.5v19M34 8v24M38 7.5v25M42 15v10M46 15v10M50 14v12M54 8v24M58 8v24M62 8v24M66 5v30M70 11.5v17M74 8.5v23M78 8v24M82 5.5v29M86 6v28M90 12v16M94 7.5v25M98 13.5v13M102 15v10M106 13.5v13M110 7.5v25M114 4v32M118 6v28M122 4.5v31M126 12.5v15M130 15v10M134 6v28M138 8v24M142 5.5v29M146 13.5v13M150 7v26M154 16.5v7M158 16v8M162 8v24M166 11v18M170 5.5v29M174 10.5v19M178 4.5v31M182 10.5v19M186 9v22M190 3v34M194 10.5v19M198 6v28M202 13.5v13M206 5.5v29M210 12.5v15M214 8v24M218 6v28M222 7v26M226 6.5v27M230 13v14M234 4v32M238 15.5v9M242 15.5v9M246 14.5v11M250 16.5v7M254 14.5v11M258 15v10M262 4.5v31M266 14v12M270 14v12M274 7v26M278 10v20M282 2v36M286 9v22M290 5v30M294 9v22M298 9v22M302 3.5v33M306 13v14M310 6.5v27M314 12v16M318 7.5v25M322 13.5v13M326 14v12M330 6.5v27M334 15v10M338 6.5v27M342 4v32M346 7v26M350 12.5v15M354 9v22M358 3.5v33M362 15.5v9M366 14.5v11M370 8.5v23M374 12.5v15M378 16v8M382 17v6"/></defs><use href="#bars-nog-een-rondje" stroke="#aa939a"/><use href="#bars-nog-een-rondje" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="35" step="0.1" value="0" aria-label="Positie Nog een rondje">
+  </div>
+  <span class="time">0:35</span>
+ </div>
+ <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
+ <div class="notice" role="status" hidden></div>
+</article>
+<article class="song" id="pijn-in-goud" data-title="Pijn in Goud">
+ <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#986438,#351d22 95%)"><path d="M32 54S8 40 8 24a13 13 0 0 1 24-7 13 13 0 0 1 24 7C56 40 32 54 32 54ZM32 17l-5 9 10 5-9 8 4 15M28 39l-10-2" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="meta"><h3>Pijn in Goud</h3><span>Pop / Rap · <span data-en="Dutch">NL</span></span></div>
+ <p class="story" data-en="After the breakup, you finally hear your own voice again.">Na de breuk hoor je eindelijk je eigen stem weer.</p>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/pijn-in-goud.mp3" aria-label="Pijn in Goud"></audio>
+ <div class="listen" hidden>
+  <button class="play" type="button" aria-label="Speel Pijn in Goud"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <div class="wave">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-pijn-in-goud" stroke-width="2.35" stroke-linecap="round" d="M2 17.5v5M6 16v8M10 14v12M14 2v36M18 14.5v11M22 17v6M26 17.5v5M30 16v8M34 18v4M38 15v10M42 18v4M46 4.5v31M50 14.5v11M54 16.5v7M58 16v8M62 17v6M66 6v28M70 15.5v9M74 9.5v21M78 4.5v31M82 14.5v11M86 15.5v9M90 17v6M94 15v10M98 6v28M102 12.5v15M106 15v10M110 5v30M114 13.5v13M118 16v8M122 16v8M126 14.5v11M130 6.5v27M134 13v14M138 11.5v17M142 5v30M146 14.5v11M150 15.5v9M154 15.5v9M158 14.5v11M162 5v30M166 13v14M170 16v8M174 5.5v29M178 15.5v9M182 15.5v9M186 16v8M190 17v6M194 6v28M198 16.5v7M202 10v20M206 5v30M210 14.5v11M214 16v8M218 17v6M222 17.5v5M226 6v28M230 14v12M234 15.5v9M238 6v28M242 16.5v7M246 17.5v5M250 18v4M254 17.5v5M258 17.5v5M262 17.5v5M266 15.5v9M270 5v30M274 14v12M278 16v8M282 15v10M286 17.5v5M290 6v28M294 13v14M298 14v12M302 6v28M306 15v10M310 16.5v7M314 16.5v7M318 16.5v7M322 6.5v27M326 16.5v7M330 10.5v19M334 4v32M338 14.5v11M342 17.5v5M346 16v8M350 17v6M354 5.5v29M358 14v12M362 13.5v13M366 4.5v31M370 12v16M374 15v10M378 16v8M382 18v4"/></defs><use href="#bars-pijn-in-goud" stroke="#aa939a"/><use href="#bars-pijn-in-goud" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="31" step="0.1" value="0" aria-label="Positie Pijn in Goud">
+  </div>
+  <span class="time">0:31</span>
+ </div>
+ <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
+ <div class="notice" role="status" hidden></div>
+</article>
+<article class="song" id="ik-laat-los" data-title="Ik laat los">
+ <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#567e7b,#202c35 95%)"><path d="M10 55 42 23M18 47C9 27 33 12 54 10 53 24 51 31 44 37l-9 1 4 4c-6 5-14 6-21 5ZM27 38l1-12M38 27l9-2" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="meta"><h3>Ik laat los</h3><span>R&amp;B / Pop · <span data-en="Dutch">NL</span></span></div>
+ <p class="story" data-en="Forgiveness, letting go and the freedom to breathe again.">Vergeven, loslaten en weer vrij kunnen ademen.</p>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/ik-laat-los.mp3" aria-label="Ik laat los"></audio>
+ <div class="listen" hidden>
+  <button class="play" type="button" aria-label="Speel Ik laat los"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <div class="wave">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-ik-laat-los" stroke-width="2.35" stroke-linecap="round" d="M2 18.5v3M6 18.5v3M10 17v6M14 13.5v13M18 2v36M22 10v20M26 12.5v15M30 11.5v17M34 14.5v11M38 6.5v27M42 13.5v13M46 7.5v25M50 12v16M54 12v16M58 12v16M62 12.5v15M66 5v30M70 14v12M74 13v14M78 4.5v31M82 13v14M86 13.5v13M90 13.5v13M94 8v24M98 9.5v21M102 16v8M106 5v30M110 11.5v17M114 7.5v25M118 12v16M122 13.5v13M126 5v30M130 13v14M134 10.5v19M138 7v26M142 13v14M146 13v14M150 13v14M154 6v28M158 13.5v13M162 16v8M166 4.5v31M170 13v14M174 13.5v13M178 11v18M182 10.5v19M186 6.5v27M190 13.5v13M194 5.5v29M198 12.5v15M202 14.5v11M206 12.5v15M210 13.5v13M214 6v28M218 16v8M222 13.5v13M226 6.5v27M230 6.5v27M234 11.5v17M238 11.5v17M242 17.5v5M246 18v4M250 17.5v5M254 5v30M258 13v14M262 14.5v11M266 14v12M270 17v6M274 18.5v3M278 16v8M282 10.5v19M286 8.5v23M290 12.5v15M294 12v16M298 14v12M302 18v4M306 16.5v7M310 17v6M314 4v32M318 6.5v27M322 16v8M326 15.5v9M330 12v16M334 9.5v21M338 16v8M342 6v28M346 13.5v13M350 13v14M354 11.5v17M358 7v26M362 5.5v29M366 6v28M370 6.5v27M374 3.5v33M378 13v14M382 17.5v5"/></defs><use href="#bars-ik-laat-los" stroke="#aa939a"/><use href="#bars-ik-laat-los" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="33" step="0.1" value="0" aria-label="Positie Ik laat los">
+  </div>
+  <span class="time">0:33</span>
+ </div>
+ <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
+ <div class="notice" role="status" hidden></div>
+</article>
+<article class="song" id="mijn-beste-vriend" data-title="Mijn Beste Vriend">
+ <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#855568,#321f32 95%)"><path d="M13 21c-6 10-5 22 4 28 9 6 22 0 25-9 3-9-3-19-11-18M50 43c7-8 7-22-3-28-9-6-21-1-25 9s3 19 11 18" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="meta"><h3>Mijn Beste Vriend</h3><span>Popballad / Rap · <span data-en="Dutch">NL</span></span></div>
+ <p class="story" data-en="How do you say goodbye when losing your love also means losing your best friend?">Hoe neem je afscheid als je met je liefde ook je beste vriend verliest?</p>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/mijn-beste-vriend.mp3" aria-label="Mijn Beste Vriend"></audio>
+ <div class="listen" hidden>
+  <button class="play" type="button" aria-label="Speel Mijn Beste Vriend"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <div class="wave">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-mijn-beste-vriend" stroke-width="2.35" stroke-linecap="round" d="M2 18v4M6 16.5v7M10 15.5v9M14 13.5v13M18 6.5v27M22 14v12M26 14v12M30 9.5v21M34 11.5v17M38 16.5v7M42 17v6M46 7v26M50 16v8M54 7v26M58 16.5v7M62 17v6M66 8v24M70 14v12M74 16v8M78 16.5v7M82 9.5v21M86 8v24M90 6v28M94 15v10M98 14v12M102 5.5v29M106 12v16M110 14.5v11M114 9.5v21M118 2.5v35M122 2v36M126 9.5v21M130 6v28M134 9.5v21M138 8v24M142 11.5v17M146 12v16M150 13.5v13M154 16.5v7M158 7v26M162 12v16M166 12v16M170 7.5v25M174 12.5v15M178 14v12M182 14.5v11M186 12.5v15M190 13v14M194 5v30M198 9.5v21M202 10.5v19M206 8.5v23M210 15v10M214 14v12M218 6.5v27M222 6.5v27M226 9v22M230 17v6M234 17v6M238 17.5v5M242 17.5v5M246 17.5v5M250 17.5v5M254 16.5v7M258 16v8M262 15v10M266 18v4M270 18v4M274 18v4M278 18v4M282 17v6M286 17v6M290 18v4M294 14v12M298 4.5v31M302 12v16M306 15v10M310 16.5v7M314 15v10M318 18.5v3M322 6.5v27M326 3.5v33M330 6v28M334 9.5v21M338 13.5v13M342 13v14M346 5.5v29M350 13.5v13M354 14.5v11M358 6.5v27M362 7.5v25M366 5v30M370 12.5v15M374 12.5v15M378 6.5v27M382 16v8"/></defs><use href="#bars-mijn-beste-vriend" stroke="#aa939a"/><use href="#bars-mijn-beste-vriend" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="41" step="0.1" value="0" aria-label="Positie Mijn Beste Vriend">
+  </div>
+  <span class="time">0:41</span>
+ </div>
+ <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
+ <div class="notice" role="status" hidden></div>
+</article>
+<article class="song" id="het-mooiste-komt-nog" data-title="Het Mooiste Komt Nog">
+ <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#ae694e,#482740 95%)"><path d="M7 39h50M19 39a13 13 0 0 1 26 0M32 10v8M12 19l6 6M52 19l-6 6M7 30l5 2M57 30l-5 2M17 46h30M24 52h16" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="meta"><h3>Het Mooiste Komt Nog</h3><span>Feelgoodpop · <span data-en="Dutch">NL</span></span></div>
+ <p class="story" data-en="Sun on your face and the feeling that anything is possible.">Zon op je gezicht en het gevoel dat alles nog kan.</p>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/het-mooiste-komt-nog.mp3" aria-label="Het Mooiste Komt Nog"></audio>
+ <div class="listen" hidden>
+  <button class="play" type="button" aria-label="Speel Het Mooiste Komt Nog"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <div class="wave">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-het-mooiste-komt-nog" stroke-width="2.35" stroke-linecap="round" d="M2 11v18M6 11.5v17M10 4v32M14 14v12M18 14v12M22 12.5v15M26 14v12M30 4.5v31M34 13v14M38 15v10M42 4.5v31M46 13.5v13M50 15v10M54 13v14M58 13.5v13M62 5v30M66 13v14M70 11v18M74 2.5v35M78 14v12M82 13v14M86 13.5v13M90 13.5v13M94 5v30M98 13v14M102 15.5v9M106 4v32M110 15.5v9M114 15v10M118 14.5v11M122 13v14M126 5.5v29M130 11.5v17M134 3v34M138 2v36M142 11.5v17M146 12.5v15M150 13v14M154 12.5v15M158 5v30M162 12.5v15M166 14.5v11M170 3v34M174 13.5v13M178 13.5v13M182 13v14M186 13v14M190 6.5v27M194 11.5v17M198 9.5v21M202 4.5v31M206 11v18M210 13v14M214 14v12M218 14.5v11M222 7v26M226 11.5v17M230 15.5v9M234 7.5v25M238 12.5v15M242 16v8M246 16.5v7M250 16.5v7M254 16v8M258 13.5v13M262 16v8M266 11.5v17M270 8v24M274 13v14M278 16.5v7M282 17v6M286 15v10M290 6.5v27M294 15v10M298 14.5v11M302 4.5v31M306 13v14M310 16v8M314 15.5v9M318 17v6M322 4.5v31M326 15.5v9M330 11v18M334 2.5v35M338 14.5v11M342 16.5v7M346 13v14M350 14.5v11M354 5.5v29M358 14.5v11M362 15.5v9M366 4.5v31M370 13.5v13M374 16v8M378 16v8M382 18.5v3"/></defs><use href="#bars-het-mooiste-komt-nog" stroke="#aa939a"/><use href="#bars-het-mooiste-komt-nog" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="32" step="0.1" value="0" aria-label="Positie Het Mooiste Komt Nog">
+  </div>
+  <span class="time">0:32</span>
+ </div>
+ <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
+ <div class="notice" role="status" hidden></div>
+</article>
+</section>
 <section class="wrap" id="request">
 <div class="copy">
 <div class="label" data-en="For artists and labels">Voor artiesten en labels</div>
@@ -114,6 +240,14 @@ textarea{display:block;width:100%;padding:14px 16px;resize:vertical;min-height:1
 </div>
 <div>
 <div id="builder" hidden>
+<label for="track" data-en="Which song are you interested in?">Welk nummer spreekt je aan?</label>
+<div class="selection"><select id="track"><option value="" data-en="Help me choose a song">Kies een nummer voor mij</option><option value="nog-een-rondje">Nog een rondje</option>
+<option value="pijn-in-goud">Pijn in Goud</option>
+<option value="ik-laat-los">Ik laat los</option>
+<option value="mijn-beste-vriend">Mijn Beste Vriend</option>
+<option value="het-mooiste-komt-nog">Het Mooiste Komt Nog</option>
+</select></div>
+<div id="preferences">
 <fieldset><legend data-en="Song language">Taal van het nummer</legend>
 <div class="choices"><label><input type="radio" name="language" value="0" checked><span data-en="Dutch">Nederlands</span></label>
 <label><input type="radio" name="language" value="1"><span data-en="English">Engels</span></label>
@@ -123,6 +257,7 @@ textarea{display:block;width:100%;padding:14px 16px;resize:vertical;min-height:1
 <label><input type="radio" name="style" value="1"><span>R&amp;B</span></label>
 <label><input type="radio" name="style" value="2"><span>Ballad</span></label>
 <label><input type="radio" name="style" value="3"><span data-en="Surprise me">Verras me</span></label></div></fieldset>
+</div>
 <textarea aria-label="Bericht" readonly id="message" rows="4"></textarea>
 </div>
 <div class="actions">
@@ -136,6 +271,7 @@ textarea{display:block;width:100%;padding:14px 16px;resize:vertical;min-height:1
 <footer class="wrap footer"><span>© Queen of heart</span><a href="/" data-en="Back to the artist website">Terug naar de artiestenwebsite</a></footer>
 <script>
 const find = selector => document.querySelector(selector);
+const track = find('#track');
 const message = find('#message'), feedback = find('#feedback');
 const languages = [...document.querySelectorAll('.switch button')];
 const labels = [...document.querySelectorAll('[data-en]')];
@@ -146,7 +282,11 @@ function update(){
  const style=Number(find('[name=style]:checked').value);
  const genre=english()?['a pop song','an R&B song','a ballad','a song'][style]:['een popnummer','een R&B-nummer','een ballad','een nummer'][style];
  const language=english()?['in Dutch','in English','in Dutch or English'][lang]:['in het Nederlands','in het Engels','in het Nederlands of Engels'][lang];
- message.value=english()?'Hi Marieke, I’m looking for '+genre+' '+language+' to record. Could you send me a demo and let me know which rights are available?':'Hoi Marieke, ik zoek '+genre+' '+language+' voor een eigen opname. Kun je me een demo sturen en vertellen welke rechten beschikbaar zijn?';
+ const name=track.selectedOptions[0].textContent;
+ find('#preferences').hidden=!!track.value;
+ if(track.value){
+   message.value=english()?'Hi Marieke, I’d love to hear the full demo of “'+name+'”. Is it available for me to record, and which rights are available?':'Hoi Marieke, ik wil graag de volledige demo van ‘'+name+'’ horen. Is het nummer beschikbaar voor een eigen opname en welke rechten kan ik overnemen?';
+ }else message.value=english()?'Hi Marieke, I’m looking for '+genre+' '+language+' to record. Could you send me a demo and let me know which rights are available?':'Hoi Marieke, ik zoek '+genre+' '+language+' voor een eigen opname. Kun je me een demo sturen en vertellen welke rechten beschikbaar zijn?';
  feedback.textContent=english()?'Copy the message and send it to @queenofheartmusic on Instagram.':'Kopieer het bericht en stuur het via Instagram naar @queenofheartmusic.';
 }
 function setLanguage(lang){
@@ -157,7 +297,7 @@ function setLanguage(lang){
  update();
 }
 languages.forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.lang)));
-document.querySelectorAll('input').forEach(el=>el.addEventListener('change',update));
+document.querySelectorAll('#preferences input, #track').forEach(el=>el.addEventListener('change',update));
 find('#copy').addEventListener('click',async()=>{
  try {
    await navigator.clipboard.writeText(message.value);
@@ -168,6 +308,55 @@ find('#copy').addEventListener('click',async()=>{
  }
 });
 setLanguage(location.search==='?lang=en'?'en':'nl');
+const players = [...document.querySelectorAll('.song audio')];
+function clock(value){return '0:'+String(Math.max(0,Math.floor(value))).padStart(2,'0')}
+players.forEach(audio=>{
+ const row=audio.closest('.song');
+ const q=selector=>row.querySelector(selector);
+ const title=row.dataset.title, play=q('.play'), slider=q('input'), time=q('.time'), fill=q('.fill'), notice=q('.notice');
+ const duration=Number(slider.max);
+ function refresh(){
+  const playing=!audio.paused&&!audio.ended;
+  row.classList.toggle('playing',playing);
+  play.setAttribute('aria-label',(playing?(english()?'Pause ':'Pauzeer '):(english()?'Play ':'Speel '))+title);
+  slider.setAttribute('aria-label',(english()?'Position in ':'Positie in ')+title);
+  q('.ask').setAttribute('aria-label',q('.ask').textContent+' – '+title);
+  const position=audio.ended?0:Math.min(duration,audio.currentTime||0);
+  time.textContent=clock(duration-position+0.999);
+  slider.value=position;
+  slider.setAttribute('aria-valuetext',clock(position)+(english()?' of ':' van ')+clock(duration));
+  fill.style.clipPath='inset(0 '+(100-100*position/duration)+'% 0 0)';
+ }
+ function failed(){
+  notice.hidden=false;
+  notice.textContent=english()?'Unable to play this clip. Please try again.':'Dit fragment kan niet worden afgespeeld. Probeer het opnieuw.';
+  refresh();
+ }
+ async function start(){
+  notice.hidden=true;
+  players.forEach(other=>{if(other!==audio)other.pause()});
+  try{await audio.play()}catch(e){if(e.name!=='AbortError')failed()}
+ }
+ play.addEventListener('click',()=>{if(audio.paused)start();else audio.pause()});
+ slider.addEventListener('input',()=>{
+  const seconds=Number(slider.value);
+  if(!audio.readyState){audio.preload='metadata'}
+  audio.currentTime=seconds;
+  refresh();
+ });
+ ['play','pause','timeupdate','ended','loadedmetadata','seeked'].forEach(event=>audio.addEventListener(event,refresh));
+ audio.addEventListener('error',failed);
+ q('.ask').addEventListener('click',()=>{
+  track.value=row.id;
+  update();
+ });
+ languages.forEach(el=>el.addEventListener('click',refresh));
+ audio.hidden=true;
+ q('.listen').hidden=false;
+ refresh();
+});
+
+
 ['.switch','#builder','#copy'].forEach(sel=>find(sel).hidden=false);
 </script>
 </body></html>
