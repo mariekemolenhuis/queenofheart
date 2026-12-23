@@ -28,10 +28,14 @@ header .wrap{min-height:84px;gap:14px}
 .brand{font:1.55rem var(--display);gap:14px;white-space:nowrap}
 .brand img{width:24px;height:53px}
 nav{gap:24px;font-size:.925rem;flex-wrap:wrap;margin-left:auto}
-nav a[aria-current]{color:var(--gold);border-bottom:1px solid;padding-block:6px}
+header nav a,header nav a:visited{color:#fff;text-decoration:none}
+header nav a:hover,header nav a:focus-visible{color:var(--gold)}
+header nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
 .switch{gap:6px}
 .switch button{font-weight:600;min-height:44px;min-width:36px;font-size:.91rem;color:var(--sub)}
-.switch button[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.switch button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+.switch button,.switch button[aria-pressed=true]{color:#fff}
+.switch button:hover,.switch button:focus-visible{color:var(--gold)}
 .switch:before{content:'';height:18px;border-left:1px solid var(--edge);margin-right:14px}
 .hero{background:#21191e;position:relative;isolation:isolate;overflow:hidden}
 .hero:before,.hero:after{content:'';position:absolute;inset:0;z-index:-1}
@@ -145,7 +149,7 @@ select{appearance:none;display:block;width:100%;padding:11px 40px 11px 15px;bord
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><img src="/q-heart-logo.png" alt="">Queen of heart</a>
-<nav><a href="/">Home</a><a href="/#music">Music</a><a href="#demos" aria-current="page">Songs for Artists</a>
+<nav><a href="/#home">Home</a><a href="/#music">Music</a><a href="#demos" aria-current="page">Songs for Artists</a>
 <a href="#request" data-en="Contact">Contact</a>
 </nav>
 <div class="switch" hidden><button type="button" aria-pressed="true" lang="nl" aria-label="Nederlands">NL</button><button type="button" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
@@ -157,6 +161,20 @@ if ('ResizeObserver' in window) {
  syncHeight();
  new ResizeObserver(syncHeight).observe(menu);
 }
+</script>
+<script>
+(() => {
+ const links = [...document.querySelectorAll('header nav a')];
+ function syncActiveLink() {
+  const section = location.hash === '#request' ? '#request' : '#demos';
+  links.forEach(link => {
+   if (link.getAttribute('href') === section) link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  });
+ }
+ window.addEventListener('hashchange',syncActiveLink);
+ syncActiveLink();
+})();
 </script>
 <main>
 <section class="hero"><div class="wrap">
@@ -268,12 +286,12 @@ if ('ResizeObserver' in window) {
  <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#804468,#262340 95%)"><path d="M7 39h50M17 39a15 15 0 0 1 30 0M32 9v9M11 18l6 6m36-6-6 6M6 30l6 2m46-2-6 2M15 46h34M24 53h16" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <div class="meta"><h3>Dit is mijn tijd</h3><span>Pop · <span data-en="Dutch">NL</span></span></div>
  <p class="story" data-en="I’m becoming the woman I’ve been waiting for.">Ik word de vrouw op wie ik heb gewacht.</p>
- <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/dit-is-mijn-tijd.mp3" aria-label="Dit is mijn tijd"></audio>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/dit-is-mijn-tijd.mp3?v=7424ac131d" aria-label="Dit is mijn tijd"></audio>
  <div class="listen" hidden>
   <button class="play" type="button" aria-label="Speel Dit is mijn tijd"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
   <div class="wave">
-   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-dit-is-mijn-tijd" stroke-width="2.35" stroke-linecap="round" d="M2 18v4M6 11v18M10 8.5v23M14 7v26M18 11v18M22 12.5v15M26 15v10M30 12.5v15M34 10v20M38 12v16M42 10.5v19M46 11v18M50 11.5v17M54 5.5v29M58 9v22M62 5.5v29M66 6v28M70 9v22M74 4v32M78 9v22M82 9v22M86 4v32M90 8.5v23M94 6v28M98 9.5v21M102 8v24M106 6v28M110 5v30M114 9v22M118 5v30M122 7v26M126 5.5v29M130 4.5v31M134 9v22M138 4v32M142 8.5v23M146 6v28M150 4.5v31M154 8.5v23M158 4v32M162 7.5v25M166 5v30M170 6v28M174 9v22M178 5v30M182 10.5v19M186 9v22M190 3.5v33M194 7v26M198 4.5v31M202 5v30M206 3v34M210 5v30M214 2v36M218 12.5v15M222 5.5v29M226 8v24M230 5.5v29M234 5.5v29M238 10v20M242 4.5v31M246 8.5v23M250 5v30M254 6v28M258 8.5v23M262 2.5v35M266 9v22M270 5.5v29M274 5v30M278 10.5v19M282 4.5v31M286 13.5v13M290 14v12M294 14v12M298 12.5v15M302 6v28M306 7.5v25M310 6.5v27M314 4.5v31M318 3v34M322 9v22M326 5v30M330 8v24M334 5v30M338 4.5v31M342 7v26M346 4.5v31M350 8.5v23M354 4.5v31M358 4.5v31M362 7v26M366 4.5v31M370 8v24M374 16.5v7M378 7.5v25M382 9.5v21"/></defs><use href="#bars-dit-is-mijn-tijd" stroke="#aa939a"/><use href="#bars-dit-is-mijn-tijd" class="fill" stroke="var(--gold)"/></svg>
-   <input type="range" min="0" max="43.2" step="0.01" value="0" aria-label="Positie Dit is mijn tijd">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-dit-is-mijn-tijd" stroke-width="2.35" stroke-linecap="round" d="M2 10.8v18.4M6 11.1v17.8M10 10.2v19.6M14 9v22M18 5.5v29.1M22 8.4v23.2M26 9.4v21.3M30 9.9v20.1M34 10.4v19.2M38 9.5v21M42 8v24M46 8.2v23.5M50 8.1v23.7M54 10.1v19.7M58 9.2v21.6M62 4.6v30.7M66 7.3v25.5M70 4.3v31.3M74 3.5v33M78 8.4v23.2M82 3.7v32.5M86 7.9v24.3M90 4.9v30.1M94 4.4v31.1M98 6.2v27.7M102 4.1v31.8M106 7.4v25.3M110 4.2v31.6M114 3.9v32.2M118 6.6v26.7M122 2.4v35.2M126 5.3v29.3M130 4.7v30.6M134 3.4v33.1M138 3.7v32.6M142 4.6v30.9M146 6.4v27.2M150 6.4v27.2M154 4.2v31.6M158 2.5v34.9M162 6.5v27.1M166 2.6v34.9M170 6.1v27.7M174 3.3v33.4M178 3.9v32.1M182 5.3v29.5M186 3.1v33.9M190 7.1v25.8M194 4.5v31.1M198 3.9v32.2M202 6.4v27.2M206 2.7v34.6M210 2v36M214 2.7v34.6M218 2v36M222 3.1v33.7M226 6.1v27.8M230 6.9v26.2M234 6v28M238 3.9v32.2M242 2.6v34.7M246 6.6v26.8M250 3.2v33.5M254 6.3v27.4M258 3.2v33.5M262 4.1v31.9M266 5.7v28.6M270 2.9v34.2M274 7.6v24.8M278 4.7v30.7M282 4.4v31.2M286 7.5v24.9M290 3.4v33.2M294 12.6v14.8M298 12v16M302 11.6v16.7M306 10.6v18.8M310 6.9v26.2M314 6.4v27.3M318 4.3v31.3M322 4.4v31.3M326 2.9v34.2M330 5.8v28.5M334 4.2v31.5M338 6.5v26.9M342 4.1v31.7M346 2.7v34.5M350 5.5v29M354 2.7v34.5M358 6.4v27.2M362 3v34M366 2.7v34.7M370 5.3v29.3M374 2.1v35.9M378 7.1v25.8M382 13.7v12.6"/></defs><use href="#bars-dit-is-mijn-tijd" stroke="#aa939a"/><use href="#bars-dit-is-mijn-tijd" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="43.032" step="0.01" value="0" aria-label="Positie Dit is mijn tijd">
   </div>
   <span class="time">0:43</span>
  </div>
@@ -296,6 +314,22 @@ if ('ResizeObserver' in window) {
  <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
  <div class="notice" role="status" hidden></div>
 </article>
+<article class="song" id="moet-ik-soms-je-ex-zijn" data-title="Moet ik soms je ex zijn">
+ <svg class="art" aria-hidden="true" viewBox="0 0 64 64" style="background:radial-gradient(ellipse at 75% 15%,#99445e,#27203a 95%)"><path d="M12 12h40v29H33L21 50v-9h-9zM32 31c-12-7-8-16 0-10 8-6 12 3 0 10Z" fill="none" stroke="#f8d59c" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="meta"><h3>Moet ik soms je ex zijn</h3><span>Pop · <span data-en="Dutch">NL</span></span></div>
+ <p class="story" data-en="A question with a sharp, playful twist.">Een vraag met een scherpe, speelse twist.</p>
+ <audio controls controlslist="nodownload noplaybackrate" preload="none" src="demos/moet-ik-soms-je-ex-zijn.mp3?v=3e1db7d218" aria-label="Moet ik soms je ex zijn"></audio>
+ <div class="listen" hidden>
+  <button class="play" type="button" aria-label="Speel Moet ik soms je ex zijn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M7 3 21 12 7 21Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <div class="wave">
+   <svg viewBox="0 0 384 40" preserveAspectRatio="none" aria-hidden="true"><defs><path id="bars-moet-ik-soms-je-ex-zijn" stroke-width="2.35" stroke-linecap="round" d="M2 10.2v19.5M6 7.6v24.7M10 8.8v22.4M14 9.3v21.5M18 8.7v22.6M22 9.3v21.3M26 8.7v22.7M30 9.3v21.4M34 10.7v18.7M38 8.4v23.3M42 9.6v20.8M46 14v12.1M50 11.2v17.7M54 12.8v14.5M58 12.1v15.9M62 11.1v17.8M66 7.9v24.2M70 7.5v25.1M74 2.3v35.3M78 10.2v19.7M82 8.9v22.2M86 7.1v25.7M90 5.8v28.5M94 8.5v22.9M98 7.1v25.9M102 8v23.9M106 6.4v27.1M110 8.6v22.8M114 9v22.1M118 6.7v26.7M122 6v28M126 6.9v26.1M130 5.8v28.4M134 2v36M138 9v22M142 8.2v23.5M146 9.5v21M150 6.4v27.1M154 7.8v24.3M158 9.7v20.6M162 7.5v25M166 6.5v27.1M170 8.3v23.3M174 7.5v24.9M178 8.7v22.6M182 9.5v21M186 10.8v18.4M190 9.6v20.8M194 11.5v17.1M198 11.8v16.4M202 10.6v18.8M206 6.3v27.5M210 2.1v35.8M214 4v31.9M218 2.3v35.5M222 4v32M226 2.2v35.6M230 4.1v31.9M234 2.4v35.2M238 3.6v32.9M242 2v36M246 4.3v31.5M250 2.5v35M254 3.9v32.2M258 2.1v35.7M262 5.5v28.9M266 2.1v35.8M270 4v32M274 3.9v32.2M278 4.3v31.4M282 3.3v33.3M286 3.2v33.5M290 4.9v30.3M294 2.6v34.8M298 4.3v31.5M302 2v35.9M306 4.9v30.1M310 2.1v35.8M314 5v30.1M318 2.1v35.7M322 11.3v17.3M326 11.5v17.1M330 6.4v27.2M334 3.8v32.4M338 6.8v26.3M342 5.1v29.7M346 8.8v22.5M350 3.7v32.5M354 6.1v27.8M358 4.2v31.7M362 5.1v29.7M366 4.1v31.7M370 3.8v32.4M374 6.1v27.8M378 6.3v27.5M382 13.4v13.2"/></defs><use href="#bars-moet-ik-soms-je-ex-zijn" stroke="#aa939a"/><use href="#bars-moet-ik-soms-je-ex-zijn" class="fill" stroke="var(--gold)"/></svg>
+   <input type="range" min="0" max="34.032" step="0.01" value="0" aria-label="Positie Moet ik soms je ex zijn">
+  </div>
+  <span class="time">0:34</span>
+ </div>
+ <a class="ask" href="#request" data-en="Request full demo">Hele demo aanvragen</a>
+ <div class="notice" role="status" hidden></div>
+</article>
 </section>
 <section class="wrap" id="request">
 <div class="copy">
@@ -314,6 +348,7 @@ if ('ResizeObserver' in window) {
 <option value="het-mooiste-komt-nog">Het Mooiste Komt Nog</option>
 <option value="zeven-straten">Zeven straten</option>
 <option value="dit-is-mijn-tijd">Dit is mijn tijd</option>
+<option value="moet-ik-soms-je-ex-zijn">Moet ik soms je ex zijn</option>
 <option value="voor-minder-ga-ik-niet">Voor minder ga ik niet</option>
 </select></div>
 <div id="preferences">
@@ -429,3 +464,4 @@ players.forEach(audio=>{
 ['.switch','#builder','#copy'].forEach(sel=>find(sel).hidden=false);
 </script>
 </body></html>
+

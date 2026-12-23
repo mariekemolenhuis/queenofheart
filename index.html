@@ -44,7 +44,10 @@
 }
 </style><style id="songwriter-menu">
 html{scroll-padding-top:var(--menu-height,84px)}
-.nav .songwriter{color:var(--gold)}
+.topbar .nav a,.topbar .nav a:visited{color:#fff;text-decoration:none}
+.topbar .nav .nav-special{border-color:transparent}
+.topbar .nav a:hover,.topbar .nav a:focus-visible{color:var(--gold)}
+.topbar .nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
 .topbar .brand{white-space:nowrap}
 .topbar .shell{min-height:83px;height:auto;gap:12px}
 .topbar .nav{flex-wrap:wrap}
@@ -77,6 +80,19 @@ if ('ResizeObserver' in window) {
  syncHeight();
  new ResizeObserver(syncHeight).observe(menu);
 }
+</script>
+<script>
+(() => {
+ const links = [...document.querySelectorAll('header nav a')];
+ function syncActiveLink() {
+  links.forEach(link => {
+   if (link.hash && location.hash === link.hash) link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  });
+ }
+ window.addEventListener('hashchange',syncActiveLink);
+ syncActiveLink();
+})();
 </script>
 <main><section class="hero" id="home"><h1><picture><source media="(max-width:600px)" srcset="queen-of-heart-sunset-mobile.webp" width="900" height="940"><img src="queen-of-heart-sunset.webp" alt="Queen of heart" width="1944" height="809" fetchpriority="high"></picture></h1><div class="shell hero-content"><div class="eyebrow">THE OFFICIAL ARTIST WEBSITE</div><p class="sub">Music for the soul. Strength for the heart.</p><div class="buttons"><a class="button primary" href="#music">Explore the music <span>↗</span></a><a class="button secondary" href="https://open.spotify.com/artist/5F4zvqzKqX0c4fQmVyevqa" target="_blank" rel="noopener">Listen on Spotify ↗</a></div></div><div class="hero-bottom"><span>♥</span> SELF-LOVE · HEALING · NEW BEGINNINGS</div></section>
 <section class="section music" id="music"><div class="shell"><div class="eyebrow">DISCOVER THE MUSIC</div><h2>Listen. Feel. <em>Believe.</em></h2><p class="section-desc">Discover 60-second s of Queen of heart's music. Find your favorites and continue listening on Spotify.</p><article class="release-spotlight" id="good-things-find-me"><img src="good-things-find-me-cover.png" alt="Good Things Find Me — original cover" width="1536" height="1536"><div><span class="release-badge" id="coming-up-label" hidden>coming up!</span><h3>Good Things Find Me</h3><p class="section-desc">Queen of heart · 60-second preview</p><audio controls controlsList="nodownload noplaybackrate" preload="metadata" src="good-things-find-me-preview.mp3" aria-label="60-second preview of Good Things Find Me"></audio></div></article>
@@ -126,3 +142,4 @@ audios.forEach(audio=>{
 })();
 </script><script>document.querySelectorAll('.album-group').forEach(function(group){group.addEventListener('toggle',function(){if(!group.open)group.querySelectorAll('audio').forEach(function(audio){audio.pause();});});});</script></body><!-- Publication refresh 2026-12-14 -->
 </html>
+
